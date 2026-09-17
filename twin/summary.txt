@@ -101,10 +101,10 @@ CURRENT WORK IN PROGRESS
 PROGRAMS & CERTIFICATIONS
 --------------------------
 
-1. WISER Quantum + AI Optimization Program — Cornell Tech, Summer 2026
-   - Rigorous 6-week program unifying classical algorithms, quantum computing, and AI
-   - Applied to real-world optimization challenges in drug discovery, energy grids, financial markets, and ML
-   - Explores how combining all three paradigms unlocks solutions none could reach alone
+1. AI Studio Industry Project — Break Through Tech AI at Cornell Tech, Aug 2026–Mar 2027
+   - Industry-sponsored ML project with American Express as the industry partner
+   - Building and shipping a deployment-ready AI product: problem framing, data pipelines, model evaluation, delivery
+   - Part of the Break Through Tech AI Fellowship (selected from 4,000+ national applicants)
 
 2. Intermediate Technical Interview Prep (Adaptive) — CodePath, Completed
    - Selective intermediate-level course on algorithm design, problem-solving patterns, and coding interview fluency
