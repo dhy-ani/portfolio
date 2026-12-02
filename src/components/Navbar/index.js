@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { label: 'Home',       href: '#hero' },
   { label: 'About',      href: '#about' },
   { label: 'Skills',     href: '#skills' },
-  { label: 'Projects',   href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Programs',   href: '#programs' },
   { label: 'Contact',    href: '#contact' },
@@ -24,7 +23,7 @@ const Navbar = () => {
   const [active,    setActive]    = useState('hero')
   const [scrolled,  setScrolled]  = useState(false)
   const [lightMode, setLightMode] = useState(
-    () => localStorage.getItem('theme') !== 'dark'
+    () => localStorage.getItem('theme') === 'light'
   )
 
   useEffect(() => {

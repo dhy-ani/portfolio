@@ -181,7 +181,7 @@ const SkillNetwork = () => {
               <g key={label}>
                 <rect x={x - 82} y={38} width={164} height={510} rx="10" fill={bg} />
                 <text x={x} y={27} textAnchor="middle" fill={lc}
-                  fontSize="9.5" fontFamily="Courier New" fontWeight="700" letterSpacing="1.8">
+                  fontSize="13" fontFamily="Inter, system-ui, sans-serif" fontWeight="600" letterSpacing="0.5">
                   {label}
                 </text>
               </g>
@@ -204,9 +204,9 @@ const SkillNetwork = () => {
                   strokeDasharray={e.dash ? '5,3.5' : 'none'}
                   filter={isHov ? 'url(#sk-glow)' : undefined}
                   style={{
-                    stroke: isHov ? fromColor : 'var(--skill-edge-color, rgba(196,181,253,0.22))',
-                    strokeWidth: isHov ? 1.6 : 0.75,
-                    opacity: isHov ? 0.9 : (e.dash ? 0.5 : 0.7),
+                    stroke: isHov ? fromColor : 'var(--skill-edge-color, rgba(196,181,253,0.5))',
+                    strokeWidth: isHov ? 2.2 : 1.3,
+                    opacity: isHov ? 1 : (e.dash ? 0.8 : 0.95),
                     transition: 'stroke 0.2s, stroke-width 0.2s, opacity 0.2s',
                   }}
                 />
@@ -264,13 +264,13 @@ const SkillNetwork = () => {
                   <text
                     x={labelX} y={node.y + 4}
                     textAnchor={labelAnchor}
-                    fontSize={isHov ? '10.5' : '9.5'}
-                    fontFamily="Courier New"
-                    fontWeight={isHov ? '700' : '500'}
+                    fontSize="14"
+                    fontFamily="Inter, system-ui, sans-serif"
+                    fontWeight={isHov ? '600' : '500'}
                     style={{
                       fill: isHov || isConn
                         ? 'var(--skill-label-active, #ffffff)'
-                        : 'var(--skill-label-rest, #7e769c)',
+                        : 'var(--skill-label-rest, #b9b3cc)',
                       transition: 'fill 0.2s',
                       pointerEvents: 'none',
                       userSelect: 'none',

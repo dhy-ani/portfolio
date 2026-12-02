@@ -4,7 +4,7 @@ import { POSTS, TOPICS, COLLECTIONS } from '../../data/blogData'
 import './index.scss'
 
 const fmt = iso =>
-  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })
 
 const ContentBlock = ({ block }) => {
   switch (block.type) {

@@ -1,0 +1,111 @@
+// ── Floating Y2K tech doodles ─────────────────────────────────────────────
+.floating-doodles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fd-el {
+  position: absolute;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: fd-float linear infinite;
+  line-height: 1;
+}
+
+// Monospace code symbols — slightly bold, tracking
+.fd-mono {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+// Star / sparkle symbols — lighter weight
+.fd-star {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+@keyframes fd-float {
+  0%   {
+    transform: translateY(0px)    translateX(0px)           rotate(0deg);
+    opacity: var(--op-start, inherit);
+  }
+  25%  { transform: translateY(-18px)  translateX(var(--drift)) rotate(calc(var(--rot) * 0.5)); }
+  50%  { transform: translateY(6px)   translateX(0px)           rotate(var(--rot)); }
+  75%  { transform: translateY(-12px) translateX(calc(var(--drift) * -0.4)) rotate(calc(var(--rot) * 0.3)); }
+  100% { transform: translateY(0px)   translateX(0px)           rotate(0deg); }
+}
+
+// ── Unlock badge ──────────────────────────────────────────────────────────
+.painting-badge {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 20;
+  pointer-events: auto;
+
+  &.pb-locked {
+    .pb-hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(10,10,11,0.75);
+      border: 1px solid rgba(200,169,110,0.22);
+      border-radius: 6px;
+      backdrop-filter: blur(10px);
+      cursor: default;
+      animation: pb-float 2.4s ease-in-out infinite;
+    }
+    .pb-arrow {
+      color: #C7B7A3;
+      font-size: 12px;
+      animation: pb-spin 3s linear infinite;
+    }
+    .pb-text {
+      color: rgba(200,169,110,0.80);
+      font-size: 10px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+  }
+
+  &.pb-unlocked {
+    .pb-revealed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(10,10,11,0.80);
+      border: 1px solid rgba(199,183,163,0.30);
+      border-radius: 6px;
+      backdrop-filter: blur(12px);
+    }
+    .pb-title {
+      color: #C7B7A3;
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      font-family: monospace;
+      text-transform: uppercase;
+    }
+  }
+}
+
+@keyframes pb-float {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50%       { opacity: 1.0; transform: translateY(-3px); }
+}
+@keyframes pb-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// Light mode: hide doodles
+body.light-mode {
+  .floating-doodles,
+  .painting-badge { display: none !important; }
+}

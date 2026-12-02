@@ -151,7 +151,7 @@ export const GRAPHS = {
     ],
   },
 
-  Nexus: {
+  'LinkedIn Restyle': {
     nodes: [
       { id: 'figma',   label: 'Figma',                   type: 'tool' },
       { id: 'react',   label: 'React',                   type: 'tool' },

@@ -1,0 +1,180 @@
+// Training terminal — modeled on a real macOS/iTerm window.
+// Muted palette, no glow, monospace stack that real terminals use.
+
+.tt {
+  // Windows Terminal · Campbell color scheme
+  --tt-bg:      #0c0c0c;
+  --tt-chrome:  #202020;
+  --tt-border:  rgba(255, 255, 255, 0.1);
+  --tt-text:    #cccccc;
+  --tt-dim:     #767676;
+  --tt-prompt:  #cccccc;
+  --tt-info:    #16c60c;
+  --tt-bar:     #c19c00;
+  --tt-done:    #16c60c;
+  --tt-note:    #61d6d6;
+
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tt-bg);
+  border: 1px solid var(--tt-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--tt-text);
+  font-variant-ligatures: none;
+}
+
+// ── Title bar: tab strip + caption buttons ──────────────────────────
+.tt-chrome {
+  display: flex;
+  align-items: flex-end;
+  height: 40px;
+  padding-left: 8px;
+  background: var(--tt-chrome);
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.6rem;
+  color: #ffffff;
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+}
+
+.tt-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  min-width: 200px;
+  padding: 0 10px 0 12px;
+  background: var(--tt-bg);
+  border-radius: 6px 6px 0 0;
+}
+
+.tt-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #012456;
+  color: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.tt-tab-title { flex: 1; white-space: nowrap; }
+
+.tt-tab-x {
+  width: 10px;
+  height: 10px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tt-newtab {
+  align-self: center;
+  margin: 4px 0 0 14px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tt-drop {
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin: 6px 0 0 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tt-controls {
+  display: flex;
+  align-self: stretch;
+  margin-left: auto;
+
+  span {
+    width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  svg { width: 10px; height: 10px; }
+  .is-close:hover { background: #c42b1c; }
+}
+
+.tt-body {
+  padding: 14px 16px 16px;
+  min-height: 330px;
+}
+
+.tt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  white-space: pre;
+}
+
+.tt-gap { height: 0.8em; }
+.tt-row-tight { display: block; white-space: pre-wrap; }
+
+.tt-prompt { color: var(--tt-prompt); }
+.tt-cmd    { color: var(--tt-text); white-space: pre-wrap; }
+.tt-dim    { color: var(--tt-dim); }
+.tt-info   { color: var(--tt-info); }
+.tt-num    { color: var(--tt-text); font-variant-numeric: tabular-nums; }
+
+.tt-epoch { margin-bottom: 0.35em; }
+
+.tt-bar {
+  color: var(--tt-bar);
+  &.is-done { color: var(--tt-done); }
+}
+
+.tt-sub   { padding-left: 2ch; }
+.tt-label { color: var(--tt-text); }
+.tt-note  { color: var(--tt-note); }
+
+.tt-running {
+  color: var(--tt-bar);
+  &::before { content: '⠋ '; animation: ttSpin 0.8s steps(1) infinite; }
+}
+
+@keyframes ttSpin {
+  0%   { content: '⠋ '; }
+  20%  { content: '⠙ '; }
+  40%  { content: '⠸ '; }
+  60%  { content: '⠴ '; }
+  80%  { content: '⠦ '; }
+}
+
+.tt-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  vertical-align: text-bottom;
+  background: var(--tt-text);
+  animation: ttBlink 1s steps(1) infinite;
+  &.is-end { margin-top: 0.4em; }
+}
+
+@keyframes ttBlink { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+  .tt { font-size: 0.6875rem; }
+  .tt-body { padding: 12px; min-height: 0; }
+  .tt-tab { min-width: 0; }
+  .tt-newtab, .tt-drop { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-caret, .tt-running::before { animation: none; }
+}

@@ -1,214 +1,87 @@
+﻿// Programs — one quiet row per program: icon, name, org, one line.
+
 .programs-section {
   padding: 4.5rem 5rem;
+
+  --p-text:   rgba(255, 255, 255, 0.92);
+  --p-text-2: rgba(255, 255, 255, 0.62);
+  --p-text-3: rgba(255, 255, 255, 0.42);
+  --p-border: rgba(255, 255, 255, 0.09);
 }
 
-.programs-list {
+body.light-mode .programs-section {
+  --p-text:   #17121f;
+  --p-text-2: rgba(23, 18, 31, 0.68);
+  --p-text-3: rgba(23, 18, 31, 0.48);
+  --p-border: rgba(23, 18, 31, 0.10);
+}
+
+.prog-list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  max-width: 53.75rem;
+  border-top: 1px solid var(--p-border);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.prog-row {
   display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  margin-top: 2.4rem;
-  max-width: 860px;
+  gap: 1.1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--p-border);
 }
 
-// ── Card shell ────────────────────────────────────────────────────────
-.program-card {
-  position: relative;
-  background: rgba(12, 10, 6, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color 0.28s ease, transform 0.22s ease, box-shadow 0.28s ease;
-
-  &:hover {
-    border-color: rgba(var(--p-color-rgb, 255,255,255), 0.18);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04);
-
-    .prog-glow { opacity: 1; }
-    .prog-badge { transform: scale(1.06); }
-  }
-}
-
-// Subtle ambient glow from card color
-.prog-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 60% 50% at 10% 50%,
-    color-mix(in srgb, var(--p-color) 6%, transparent),
-    transparent 70%
-  );
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-// ── Inner layout ─────────────────────────────────────────────────────
-.prog-inner {
-  display: flex;
-  gap: 0;
-  position: relative;
-  z-index: 1;
-}
-
-// ── Left column: badge + line ─────────────────────────────────────────
-.prog-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.4rem 0 1.4rem 1.4rem;
-  gap: 0.5rem;
+.prog-logo {
   flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--p-border);
 }
 
-.prog-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  flex-shrink: 0;
-  transition: transform 0.22s ease;
-}
-
-.prog-line {
-  width: 1px;
+.prog-text {
   flex: 1;
-  min-height: 16px;
-  border-radius: 1px;
+  min-width: 0;
 }
 
-// ── Right body ────────────────────────────────────────────────────────
-.prog-body {
-  flex: 1;
-  padding: 1.4rem 1.5rem 1.3rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-// ── Head row ─────────────────────────────────────────────────────────
-.prog-head {
+.prog-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 1rem;
-  flex-wrap: wrap;
 }
 
-.prog-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.prog-org {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.82rem;
-  color: #9a9080;
-  letter-spacing: 0.03em;
-}
-
-.prog-sep {
-  color: rgba(255,255,255,0.15);
-  font-size: 0.75rem;
+.prog-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--p-text);
+  margin: 0;
 }
 
 .prog-period {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.82rem;
-  color: #7a7060;
-  letter-spacing: 0.03em;
-}
-
-.prog-tag {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.75rem;
-  border: 1px solid;
-  border-radius: 20px;
-  padding: 3px 11px;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  color: var(--p-text-3);
   white-space: nowrap;
-  font-weight: 600;
-  text-transform: uppercase;
-  flex-shrink: 0;
 }
 
-// ── Name ─────────────────────────────────────────────────────────────
-.prog-name {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #f0ecfa;
-  margin: 0;
-  line-height: 1.3;
+.prog-org {
+  font-size: 0.8125rem;
+  color: var(--p-text-2);
+  margin: 0.15rem 0 0;
 }
 
-// ── Sponsor line ─────────────────────────────────────────────────────
-.prog-sponsor {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-}
-
-.prog-sponsor-label {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.78rem;
-  color: #6a6050;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.prog-sponsor-name {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-// ── Description ───────────────────────────────────────────────────────
 .prog-desc {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.95rem;
-  color: #c8c2b8;
-  line-height: 1.75;
-  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--p-text-2);
+  margin: 0.45rem 0 0;
 }
 
-// ── Skill chips ───────────────────────────────────────────────────────
-.prog-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.2rem;
-}
-
-.prog-skill {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-size: 0.8rem;
-  border: 1px solid;
-  border-radius: 20px;
-  padding: 3px 11px;
-  letter-spacing: 0.03em;
-  transition: opacity 0.15s, background 0.15s;
-  opacity: 0.7;
-
-  &:hover { opacity: 1; }
-}
-
-// ── Responsive ────────────────────────────────────────────────────────
 @media (max-width: 768px) {
-  .programs-section  { padding: 5rem 1.5rem; }
-  .prog-head         { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-  .prog-left         { padding: 1.2rem 0 1.2rem 1rem; }
-  .prog-body         { padding: 1.2rem 1.2rem 1.1rem 0.9rem; }
-  .prog-badge        { width: 38px; height: 38px; font-size: 0.72rem; }
+  .programs-section { padding: 3rem 1.2rem; }
+  .prog-top { flex-direction: column; gap: 0.15rem; }
 }

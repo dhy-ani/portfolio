@@ -1,4 +1,4 @@
-.contact-section {
+﻿.contact-section {
   padding: 4.5rem 5rem;
   min-height: 55vh;
   display: flex;
@@ -6,17 +6,17 @@
   scroll-margin-top: 70px;
 }
 
-.contact-inner { max-width: 680px; }
+.contact-inner { max-width: 42.5rem; }
 
 .contact-sub {
   font-size: 1.15rem;
-  color: #c0b8d8;
+  color: rgba(221,227,232,0.80);
   line-height: 1.75;
   margin: 0 0 2.8rem 0;
-  max-width: 500px;
+  max-width: 31.25rem;
 }
 
-/* ── Contact buttons ──────────────────────────────────── */
+/* â”€â”€ Contact buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -29,8 +29,8 @@
   align-items: center;
   gap: 10px;
   background: rgba(20, 13, 5, 0.85);
-  border: 1px solid rgba(196, 181, 253, 0.25);
-  color: #8b82a8;
+  border: 1px solid rgba(200, 169, 110, 0.2);
+  color: rgba(221,227,232,0.60);
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
@@ -43,14 +43,14 @@
   .resume-icon { color: #fde68a; font-size: 0.875rem; text-shadow: 0 0 8px rgba(253,230,138,0.5); }
 
   &:hover {
-    border-color: #f4a0b5;
+    border-color: rgba(200, 169, 110, 0.55);
     color: #ffffff;
-    box-shadow: 0 0 22px rgba(244, 160, 181, 0.28), 0 4px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 0 22px rgba(200, 169, 110, 0.18), 0 4px 20px rgba(0,0,0,0.3);
     transform: translateY(-2px);
   }
 }
 
-/* ── Final command ────────────────────────────────────── */
+/* â”€â”€ Final command â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .final-command {
   font-family: 'Courier New', Courier, monospace;
   font-size: 1.25rem;
@@ -60,10 +60,10 @@
   .final-prompt { color: #fde68a; text-shadow: 0 0 10px rgba(253,230,138,0.5); }
   .final-text   { color: #ffffff; font-weight: 700; }
   .final-cursor {
-    color: #f4a0b5;
+    color: #c8a96e;
     animation: blink 1s step-end infinite;
     margin-left: 4px;
-    text-shadow: 0 0 10px rgba(244,160,181,0.6);
+    text-shadow: 0 0 10px rgba(200,169,110,0.5);
   }
 }
 
@@ -72,7 +72,7 @@
 .final-sub {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.875rem;
-  color: #c4b5fd;
+  color: rgba(200, 169, 110, 0.7);
   opacity: 0.45;
   letter-spacing: 0.1em;
   margin: 0;
@@ -83,3 +83,4 @@
   .contact-links { flex-direction: column; }
   .final-command { font-size: 1rem; }
 }
+
