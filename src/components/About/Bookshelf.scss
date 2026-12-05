@@ -1,0 +1,285 @@
+// Bookshelf — courses, books, and papers as spines. Shown under About me.
+
+.bs {
+  --bs-course: #9b8fe8;
+  --bs-book:   #e0855a;
+  --bs-paper:  #e07aa0;
+  --bs-finance: #d9a441;
+  --bs-health:  #4fc3a1;
+  --bs-concept: #6fb3e6;
+  --bs-plank:  rgba(255, 255, 255, 0.14);
+  --b-text:    rgba(255, 255, 255, 0.92);
+  --b-text-2:  rgba(221, 227, 232, 0.74);
+  --b-text-3:  rgba(221, 227, 232, 0.48);
+
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.light-mode .bs {
+  --bs-plank:  rgba(23, 18, 31, 0.18);
+  --b-text:    #17121f;
+  --b-text-2:  rgba(23, 18, 31, 0.74);
+  --b-text-3:  rgba(23, 18, 31, 0.5);
+}
+
+.bs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 0.5rem 0;
+  min-height: 280px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bs-plank) transparent;
+}
+
+.bs-plank {
+  height: 6px;
+  border-radius: 2px;
+  background: var(--bs-plank);
+}
+
+.bs-spine {
+  --c: var(--bs-course);
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--c);
+  border: 2px solid var(--c);
+  text-decoration: none;
+  cursor: default;
+  transition: transform 0.2s ease;
+
+  &.is-book    { --c: var(--bs-book); }
+  &.is-finance { --c: var(--bs-finance); }
+  &.is-health  { --c: var(--bs-health); }
+  &.is-concept { --c: var(--bs-concept); }
+  &.is-paper { --c: var(--bs-paper); }
+  &[href]    { cursor: pointer; }
+
+  // In progress: outlined spine with a faint fill
+  &.is-reading {
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    .bs-spine-title { color: var(--c); }
+  }
+
+  &:hover, &:focus-visible {
+    transform: translateY(-8px);
+    outline: none;
+  }
+}
+
+.bs-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: calc(100% - 22px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #15121a;
+}
+
+.bs-bookmark {
+  position: absolute;
+  top: -2px;
+  right: 6px;
+  width: 8px;
+  height: 22px;
+  background: var(--c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+
+.bs-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.bs-readout {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  color: var(--b-text-2);
+
+  strong { color: var(--b-text); font-weight: 600; }
+}
+
+.bs-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--b-text-3);
+
+  li { display: flex; align-items: center; gap: 0.35rem; }
+
+  i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    &.is-course  { background: var(--bs-course); }
+    &.is-book    { background: var(--bs-book); }
+    &.is-paper   { background: var(--bs-paper); }
+    &.is-finance { background: var(--bs-finance); }
+    &.is-health  { background: var(--bs-health); }
+    &.is-concept { background: var(--bs-concept); }
+    &.is-outline { border: 1.5px solid var(--b-text-3); }
+  }
+}
+
+// ── Spines are buttons now ──────────────────────────────────────────
+button.bs-spine {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  &.is-open { transform: translateY(-8px); }
+}
+
+.bs-shelf { position: relative; }
+
+.bs-hint { color: var(--b-text-3); }
+
+// ── Popup ───────────────────────────────────────────────────────────
+.bs-pop {
+  --c: var(--bs-course);
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  padding: 1rem 1.1rem 1.05rem;
+  background: #16131c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 3px solid var(--c);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: bsPop 0.16s ease-out;
+
+  &.is-book    { --c: var(--bs-book); }
+  &.is-paper   { --c: var(--bs-paper); }
+  &.is-finance { --c: var(--bs-finance); }
+  &.is-health  { --c: var(--bs-health); }
+  &.is-concept { --c: var(--bs-concept); }
+
+  // little arrow pointing at the spine
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: calc(var(--arrow) - 6px);
+    width: 12px;
+    height: 12px;
+    background: #16131c;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes bsPop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.bs-pop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bs-pop-kind {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+.bs-pop-x {
+  background: none;
+  border: 0;
+  padding: 0 0.2rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  &:hover { color: #fff; }
+}
+
+.bs-pop-title {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.bs-pop-by {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bs-pop-body {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.bs-pop-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.8rem;
+
+  a {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c);
+    text-decoration: none;
+    &:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+}
+
+// ── Go to blog ──────────────────────────────────────────────────────
+.bs-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--b-text);
+  text-decoration: none;
+  border: 1px solid var(--bs-plank);
+  border-radius: 999px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  span { transition: transform 0.15s ease; }
+  &:hover { border-color: var(--b-text-3); background: rgba(255, 255, 255, 0.04); }
+  &:hover span { transform: translateX(3px); }
+}
+
+body.light-mode {
+  .bs-pop, .bs-pop::after { background: #ffffff; }
+  .bs-pop { border-color: rgba(23, 18, 31, 0.12); box-shadow: 0 18px 50px rgba(23, 18, 31, 0.15); }
+  .bs-pop::after { border-color: rgba(23, 18, 31, 0.12); }
+  .bs-pop-title { color: #17121f; }
+  .bs-pop-by, .bs-pop-x { color: rgba(23, 18, 31, 0.5); }
+  .bs-pop-body { color: rgba(23, 18, 31, 0.8); }
+}

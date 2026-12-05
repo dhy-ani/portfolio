@@ -1,16 +1,16 @@
 import { Routes, Route } from 'react-router-dom'
-import NetworkBackground from './components/NetworkBackground'
+import NetworkBackground   from './components/NetworkBackground'
+import PaintingBackground  from './components/PaintingBackground'
+import TechArticleOverlay  from './components/TechArticleOverlay'
 import CursorGlow       from './components/CursorGlow'
 import Navbar            from './components/Navbar'
 import Hero              from './components/Hero'
 import About             from './components/About'
 import SkillNetwork      from './components/SkillNetwork'
-import Projects          from './components/Projects'
 import Experience        from './components/Experience'
 import Programs          from './components/Programs'
 import Contact           from './components/Contact'
 import BuildProgress     from './components/BuildProgress'
-import DigitalTwin       from './components/DigitalTwin'
 import Blogs             from './components/Blogs'
 import BlogPost          from './components/BlogPost'
 import './App.scss'
@@ -18,6 +18,8 @@ import './App.scss'
 function App() {
   return (
     <div className="app-root">
+      <PaintingBackground />
+      <TechArticleOverlay />
       <NetworkBackground />
       <CursorGlow />
       <Navbar />
@@ -28,9 +30,7 @@ function App() {
             <main>
               <Hero />
               <About />
-              <DigitalTwin />
               <SkillNetwork />
-              <Projects />
               <Experience />
               <Programs />
               <Contact />

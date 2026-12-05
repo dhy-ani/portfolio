@@ -1,86 +1,56 @@
 import { useRef, useEffect } from 'react'
 import './index.scss'
 
+const logo = file => `${process.env.PUBLIC_URL}/logos/${file}`
+
 const PROGRAMS = [
   {
-    name: 'WISER Quantum + AI Optimization Program',
-    org: 'Cornell Tech',
-    period: 'Summer 2026',
-    color: '#a78bfa',
-    tag: '6-week intensive',
-    desc: 'A rigorous 6-week training program unifying three computing paradigms: classical algorithms, quantum computing, and AI, applied to real-world optimization challenges in drug discovery, energy grids, financial markets, and machine learning. It explores how each paradigm compares, where each hits its limits, and how combining them unlocks solutions none could reach alone.',
-    skills: ['Quantum Computing', 'Classical Algorithms', 'AI Optimization'],
+    name: 'AI Studio Industry Project',
+    org: 'Break Through Tech AI · Cornell Tech × American Express',
+    period: 'Aug 2026 – Mar 2027',
+    logo: logo('btt.png'),
+    logoAlt: 'Break Through Tech',
+    desc: 'Year-long AI fellowship. Leading an ML project from problem framing to a production-ready model.',
   },
   {
-    name: 'Intermediate Technical Interview Prep · Adaptive',
+    name: 'Deep Learning with NVIDIA',
+    org: 'Rewriting the Code · NVIDIA Deep Learning Institute',
+    period: 'In progress',
+    logo: logo('rtc.png'),
+    logoAlt: 'Rewriting the Code',
+    desc: 'Hands-on deep learning courses through NVIDIA’s Deep Learning Institute.',
+  },
+  {
+    name: 'Women in Computing Society',
+    org: 'WiCS · NJIT',
+    period: 'Member',
+    logo: logo('wics.jpg'),
+    logoAlt: 'NJIT Women in Computing Society',
+    desc: 'Community of women in computing at NJIT.',
+  },
+  {
+    name: 'Intermediate Technical Interview Prep',
     org: 'CodePath',
     period: 'Completed',
-    color: '#34d399',
-    tag: 'Technical Training',
-    desc: 'Selective intermediate-level course focused on problem-solving patterns, algorithm design, and coding interview fluency. The curriculum adapts to your current level as you progress.',
-    skills: ['Data Structures', 'Algorithms', 'Problem Solving', 'Interview Prep'],
+    logo: logo('codepath.png'),
+    logoAlt: 'CodePath',
+    desc: 'Selective course on problem-solving patterns, algorithm design, and interview fluency.',
   },
 ]
 
-const ProgramCard = ({ name, org, period, color, tag, desc, skills, delay = 0 }) => {
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) { el.classList.add('scroll-revealed'); obs.unobserve(el) }
-      },
-      { threshold: 0.12 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
-  return (
-    <div
-      ref={ref}
-      className="program-card scroll-reveal"
-      style={{ transitionDelay: `${delay}ms`, '--p-color': color }}
-    >
-      <div className="prog-accent" style={{ background: color }} />
-      <div className="prog-body">
-        <div className="prog-head">
-          <div>
-            <h3 className="prog-name">{name}</h3>
-            <p className="prog-org">
-              {org}
-              <span className="prog-sep"> · </span>
-              <span className="prog-period">{period}</span>
-            </p>
-          </div>
-          <span className="prog-tag" style={{ color, borderColor: color }}>{tag}</span>
-        </div>
-        <p className="prog-desc">{desc}</p>
-        <div className="prog-skills">
-          {skills.map(s => (
-            <span key={s} className="prog-skill" style={{ color, borderColor: `${color}55` }}>{s}</span>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const Programs = () => {
+  const listRef  = useRef(null)
   const titleRef = useRef(null)
 
   useEffect(() => {
-    const el = titleRef.current
-    if (!el) return
+    const els = [titleRef.current, listRef.current].filter(Boolean)
     const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) { el.classList.add('scroll-revealed'); obs.unobserve(el) }
-      },
-      { threshold: 0.2 }
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('scroll-revealed'); obs.unobserve(e.target) }
+      }),
+      { threshold: 0.15 }
     )
-    obs.observe(el)
+    els.forEach(el => obs.observe(el))
     return () => obs.disconnect()
   }, [])
 
@@ -91,11 +61,22 @@ const Programs = () => {
         <div ref={titleRef} className="scroll-reveal">
           <h2 className="section-title">Programs</h2>
         </div>
-        <div className="programs-list">
-          {PROGRAMS.map((p, i) => (
-            <ProgramCard key={p.name} {...p} delay={i * 120} />
+
+        <ul ref={listRef} className="prog-list scroll-reveal">
+          {PROGRAMS.map(({ name, org, period, logo, logoAlt, desc }) => (
+            <li key={name} className="prog-row">
+              <img className="prog-logo" src={logo} alt={logoAlt} width="40" height="40" loading="lazy" />
+              <div className="prog-text">
+                <div className="prog-top">
+                  <h3 className="prog-name">{name}</h3>
+                  <span className="prog-period">{period}</span>
+                </div>
+                <p className="prog-org">{org}</p>
+                <p className="prog-desc">{desc}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

@@ -1,0 +1,122 @@
+// Experience viz panel — uses the --x-* variables from Experience/index.scss.
+
+.xv {
+  max-width: 53.75rem;
+  margin: 2rem 0 0.5rem;
+  padding: 1rem 1.25rem 0.5rem;
+  border: 1px solid var(--x-border);
+  border-radius: 8px;
+  background: var(--x-surface);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.xv-bar {
+  display: flex;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--x-border);
+}
+
+.xv-tab {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--x-text-3);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.35rem 0 0.6rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover { color: var(--x-text-2); }
+  &.is-active { color: var(--x-text); border-bottom-color: var(--x-text); }
+  &:focus-visible { outline: 1px solid var(--x-border-2); outline-offset: 3px; }
+}
+
+.xv-hint {
+  font-size: 0.8125rem;
+  color: var(--x-text-2);
+  margin: 0.75rem 0 0.9rem;
+}
+
+.xv-readout {
+  font-size: 0.8125rem;
+  color: var(--x-text);
+  font-feature-settings: 'tnum' 1;
+  min-height: 1.2em;
+  margin: 0.5rem 0 0.4rem;
+}
+
+.xv-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  text { font-family: inherit; }
+}
+
+// Dim everything not under the cursor
+.is-dim { opacity: 0.2; transition: opacity 0.15s ease; }
+
+// ── Tree ────────────────────────────────────────────────────────────
+.xv-link {
+  fill: none;
+  stroke: var(--x-border-2);
+  stroke-width: 1;
+  transition: opacity 0.15s ease;
+}
+
+.xv-node {
+  cursor: default;
+  transition: opacity 0.15s ease;
+
+  circle { fill: var(--x-text-3); }
+  text   { font-size: 12px; fill: var(--x-text-2); }
+
+  &.is-root circle  { fill: var(--x-text); }
+  &.is-root text,
+  &.is-track text   { font-weight: 600; fill: var(--x-text); }
+  &.is-role text    { font-size: 12.5px; fill: var(--x-text); }
+  &.is-role         { cursor: pointer; }
+}
+
+// ── Treemap ─────────────────────────────────────────────────────────
+.xv-tm-group {
+  fill: none;
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+}
+
+.xv-tm-head {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: var(--x-text-2);
+}
+
+.xv-tm-tile {
+  cursor: default;
+  transition: opacity 0.15s ease;
+
+  rect { fill-opacity: 0.22; transition: fill-opacity 0.15s ease; }
+  &:hover rect { fill-opacity: 0.38; }
+}
+
+.xv-tm-label { font-size: 12px; fill: var(--x-text); }
+.xv-tm-sub   { font-size: 11px; fill: var(--x-text-3); }
+
+// ── Heatmap ─────────────────────────────────────────────────────────
+.xv-hm-axis { font-size: 11px; fill: var(--x-text-3); }
+.xv-hm-row  { font-size: 12px; fill: var(--x-text-2); }
+
+.xv-hm-cell {
+  fill: var(--x-track);
+  transition: opacity 0.15s ease;
+}
+
+@media (max-width: 768px) {
+  .xv { padding: 0.9rem 0.8rem 0.4rem; }
+  .xv-bar { gap: 0.9rem; overflow-x: auto; }
+  .xv-tab { white-space: nowrap; }
+}

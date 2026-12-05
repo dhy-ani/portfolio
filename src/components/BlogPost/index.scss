@@ -1,10 +1,10 @@
-// ── Individual blog post page ─────────────────────────────────────────
+﻿// â”€â”€ Individual blog post page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 .bp-page {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  max-width: 720px;
+  max-width: 45rem;
   margin: 0 auto;
   padding: 100px 2rem 6rem;
 
@@ -18,17 +18,17 @@
   z-index: 1;
   padding: 120px 5rem;
   font-family: 'Courier New', Courier, monospace;
-  color: #8b82a8;
+  color: rgba(221,227,232,0.62);
 
   .blog-terminal-label { margin-bottom: 1.5rem; }
 }
 
-// ── Back button ───────────────────────────────────────────────────────
+// â”€â”€ Back button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-back-btn {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.875rem;
   letter-spacing: 0.06em;
-  color: #8b82a8;
+  color: rgba(221,227,232,0.62);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -37,10 +37,10 @@
   transition: color 0.18s ease;
   display: block;
 
-  &:hover { color: #f4a0b5; }
+  &:hover { color: #c8a96e; }
 }
 
-// ── Post header ───────────────────────────────────────────────────────
+// â”€â”€ Post header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-header {
   margin-bottom: 2.5rem;
 }
@@ -73,43 +73,43 @@
 .bp-date, .bp-read-time {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.875rem;
-  color: #7a7060;
+  color: rgba(221,227,232,0.38);
   letter-spacing: 0.04em;
 }
 
 .bp-date::after {
-  content: '·';
+  content: '\00B7';
   margin-left: 0.75rem;
   opacity: 0.4;
 }
 
 .bp-title {
-  font-family: 'Coolvetica', sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 800;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 0 0 1rem 0;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.015em;
 }
 
 .bp-excerpt {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.1rem;
-  color: #c4b5fd;
+  color: rgba(200, 169, 110, 0.75);
   line-height: 1.65;
   margin: 0;
   font-style: italic;
 }
 
-// ── Divider ───────────────────────────────────────────────────────────
+// â”€â”€ Divider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-divider {
   height: 1px;
-  background: linear-gradient(to right, rgba(244,160,181,0.35), rgba(196,181,253,0.2), transparent);
+  background: linear-gradient(to right, rgba(200,169,110,0.35), rgba(200,169,110,0.12), transparent);
   margin-bottom: 2.5rem;
 }
 
-// ── Content ───────────────────────────────────────────────────────────
+// â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-content {
   display: flex;
   flex-direction: column;
@@ -118,39 +118,39 @@
 }
 
 .bp-p {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.05rem;
-  color: #c0b8d8;
+  color: rgba(221,227,232,0.82);
   line-height: 1.8;
   margin: 0;
 }
 
 .bp-h2 {
-  font-family: 'Coolvetica', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 1rem 0 0 0;
-  letter-spacing: 0.02em;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 1.4rem 0 0 0;
+  letter-spacing: -0.005em;
 }
 
 .bp-quote {
   font-family: 'LaBelleAurore', cursive;
   font-size: 1.25rem;
-  color: #f4a0b5;
-  border-left: 3px solid rgba(244, 160, 181, 0.5);
+  color: rgba(200, 169, 110, 0.85);
+  border-left: 3px solid rgba(200, 169, 110, 0.45);
   padding: 0.4rem 0 0.4rem 1.4rem;
   margin: 0.4rem 0;
   line-height: 1.65;
-  text-shadow: 0 0 20px rgba(244,160,181,0.2);
+  text-shadow: 0 0 20px rgba(200,169,110,0.15);
 }
 
 .bp-code {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.875rem;
-  color: #fde68a;
+  color: rgba(255,255,255,0.8);
   background: rgba(13, 10, 26, 0.85);
-  border: 1px solid rgba(196, 181, 253, 0.15);
+  border: 1px solid rgba(200, 169, 110, 0.12);
   border-radius: 8px;
   padding: 1.2rem 1.4rem;
   overflow-x: auto;
@@ -162,9 +162,9 @@
 }
 
 .bp-ul {
-  font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.05rem;
-  color: #c0b8d8;
+  color: rgba(221,227,232,0.82);
   line-height: 1.8;
   padding-left: 1.4rem;
   margin: 0;
@@ -172,10 +172,10 @@
   flex-direction: column;
   gap: 0.35rem;
 
-  li::marker { color: #f4a0b5; }
+  li::marker { color: #c8a96e; }
 }
 
-// ── Tags ──────────────────────────────────────────────────────────────
+// â”€â”€ Tags â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-tags {
   display: flex;
   flex-wrap: wrap;
@@ -186,25 +186,25 @@
 .bp-tag {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.875rem;
-  color: #7a7060;
+  color: rgba(221,227,232,0.38);
   letter-spacing: 0.05em;
-  border: 1px solid rgba(196, 181, 253, 0.12);
+  border: 1px solid rgba(200, 169, 110, 0.1);
   border-radius: 20px;
   padding: 2px 10px;
 }
 
-// ── Prev / Next ───────────────────────────────────────────────────────
+// â”€â”€ Prev / Next â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .bp-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  border-top: 1px solid rgba(196, 181, 253, 0.1);
+  border-top: 1px solid rgba(200, 169, 110, 0.08);
   padding-top: 2rem;
 }
 
 .bp-nav-btn {
   background: rgba(20, 13, 5, 0.75);
-  border: 1px solid rgba(196, 181, 253, 0.14);
+  border: 1px solid rgba(200, 169, 110, 0.1);
   border-radius: 10px;
   padding: 1rem 1.2rem;
   cursor: pointer;
@@ -216,21 +216,22 @@
   &.next { align-items: flex-end; text-align: right; }
 
   &:hover {
-    border-color: rgba(244, 160, 181, 0.4);
-    background: rgba(30, 24, 56, 0.88);
+    border-color: rgba(200, 169, 110, 0.35);
+    background: rgba(22, 16, 6, 0.88);
   }
 
   .bp-nav-label {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.875rem;
-    color: #7a7060;
+    color: rgba(221,227,232,0.38);
     letter-spacing: 0.06em;
   }
 
   .bp-nav-title {
-    font-family: 'HelveticaNeue', Helvetica, Arial, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 0.88rem;
-    color: #c0b8d8;
+    color: rgba(221,227,232,0.82);
     line-height: 1.4;
   }
 }
+
